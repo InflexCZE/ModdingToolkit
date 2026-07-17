@@ -1,0 +1,9 @@
+bin/
+obj/
+dist/
+.tmp/
+.vs/
+.idea/
+*.user
+nuget.config
+Directory.Build.props.local

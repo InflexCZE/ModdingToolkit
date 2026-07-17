@@ -1,0 +1,14 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)Directory.Build.props.local"
+          Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.props.local')" />
+
+  <PropertyGroup>
+    <VRageSourcePath>$(SE2Root)\VRage\Sources\</VRageSourcePath>
+    <SolutionPackagesPath>$(SE2Root)\Nuget</SolutionPackagesPath>
+    <GameBin>$(SE2Root)\Game2\Sources\Game2\bin\x64\Debug</GameBin>
+  </PropertyGroup>
+
+  <Target Name="_CheckSE2Root" BeforeTargets="PrepareForBuild" Condition="'$(SE2Root)' == ''">
+    <Error Text="SE2Root is not set. Copy Directory.Build.props.local.sample to Directory.Build.props.local and set your SE2 worktree path (and copy nuget.config.sample to nuget.config)." />
+  </Target>
+</Project>

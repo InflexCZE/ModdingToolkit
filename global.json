@@ -1,0 +1,10 @@
+{
+  "sdk": {
+    "version": "9.0.301",
+    "rollForward": "patch",
+    "allowPrerelease": false
+  },
+  "msbuild-sdks": {
+    "VRage.Sdk": "1.13.0"
+  }
+}

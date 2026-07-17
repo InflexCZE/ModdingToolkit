@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <SE2Root>C:\Path\To\SpaceEngineers2\Worktree</SE2Root>
+  </PropertyGroup>
+</Project>

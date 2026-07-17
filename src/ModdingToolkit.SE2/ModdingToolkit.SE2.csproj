@@ -1,0 +1,40 @@
+﻿<Project Sdk="VRage.Sdk">
+
+  <PropertyGroup>
+    <VRageProjectType>Library</VRageProjectType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <AssemblyName>ModdingToolkit.SE2</AssemblyName>
+    <RootNamespace>ModdingToolkit.SE2</RootNamespace>
+    <VRageBundleName>ModdingToolkit.SE2</VRageBundleName>
+    <VRageBundleVersion>1.0.1.0</VRageBundleVersion>
+    <VRageNoCodeGuard>true</VRageNoCodeGuard>
+  </PropertyGroup>
+
+  <!-- The game assemblies bake in their own AsyncVoidMethodBuilder; the CS1685 collision warning
+       becomes an error in Release (TreatWarningsAsErrors from VRage.Sdk). -->
+  <Target Name="_ModdingToolkitSuppressDuplicateAsyncVoidBuilder" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <NoWarn>$(NoWarn);CS1685</NoWarn>
+    </PropertyGroup>
+  </Target>
+
+  <ItemGroup>
+    <Analyzer Include="$(SE2Root)\VRage\Sources\DCS\VRage.DCS.Generator\bin\Debug\VRage.DCS.Generator.dll" />
+    <Analyzer Include="$(SE2Root)\VRage\Sources\Library\VRage.Library.Generator\bin\Debug\VRage.Library.Generator.dll" />
+    <Analyzer Include="$(SE2Root)\VRage\Sources\SDK\VRage.CodeAnalysis\bin\Debug\VRage.CodeAnalysis.dll" />
+    <Analyzer Include="$(SE2Root)\VRage\Sources\DCS\VRage.DCS.Generator\bin\Debug\Scriban.dll" />
+    <Analyzer Include="$(SE2Root)\VRage\Sources\DCS\VRage.DCS.Generator\bin\Debug\IndexRange.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="$(GameBin)\VRage.*.dll"
+               Exclude="$(GameBin)\*.Native.dll;$(GameBin)\VRage.*.Generator.dll;$(GameBin)\VRage.CodeAnalysis.dll;$(GameBin)\VRage.CodeGuard.Analyzers.dll;$(GameBin)\*.Tests.dll;$(GameBin)\VRage.TestLogger.dll;$(GameBin)\VRage.Testing.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(GameBin)\Game2.Simulation.dll;$(GameBin)\Game2.Client.dll;$(GameBin)\Game2.Game.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
